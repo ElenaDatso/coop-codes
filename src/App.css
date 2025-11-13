@@ -1,0 +1,164 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* HEADER / SEARCH */
+.topHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.title {
+  font-size: 20px; /* крупнее */
+  font-weight: 700;
+  color: #092033;
+  line-height: 1.05;
+}
+
+/* Поиск — сверху по середине экрана */
+.searchRow {
+  display: flex;
+  justify-content: center;
+}
+.searchInput {
+  width: 100%;
+  max-width: 720px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 18px; /* крупнее для мобильных */
+  outline: none;
+  box-shadow: 0 6px 18px rgba(15,30,50,0.04);
+}
+.searchInput:focus {
+  border-color: #7ea6ff;
+}
+
+/* Центрированная карточка с найденным кодом */
+.centerCard {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e6eef9;
+  box-shadow: 0 6px 18px rgba(12,30,60,0.04);
+}
+.centerLabel {
+  font-size: 13px;
+  color: #324b63;
+}
+.centerValue {
+  margin-top: 8px;
+  font-size: 26px; /* ярко видно */
+  font-weight: 800;
+  color: #062338;
+}
+.hint { color: #738094; font-weight: 600; }
+
+/* MAIN: фильтр + таблица */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Фильтр: категория + meta */
+.filterRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.filterLabel { font-size: 14px; color: #213041; margin-right: 6px; }
+.categorySelect {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 16px;
+  outline: none;
+}
+.meta {
+  font-size: 13px;
+  color: #5b6b7a;
+}
+
+/* Таблица (на мобильных — вертикальные ряды) */
+.tableWrap {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.tableList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tableRow {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 8px;
+  align-items: center;
+  background: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #e6eef9;
+  box-shadow: 0 6px 18px rgba(12,30,60,0.03);
+}
+.cell { font-size: 16px; color: #102233; word-break: break-word; }
+.cellCategory { font-weight: 600; font-size: 14px; color: #415a6f; }
+.cellName { font-weight: 700; font-size: 16px; }
+.cellCode { font-weight: 800; font-size: 18px; color: #0b2540; text-align: left; }
+
+.pickBtn {
+  background: #1266f1;
+  color: #fff;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+}
+.pickBtn:active { transform: translateY(1px); }
+
+/* Пустые состояния */
+.empty {
+  text-align: center;
+  padding: 22px;
+  color: #657b8a;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  border-radius: 10px;
+  border: 1px solid #eef5ff;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: auto;
+  text-align: center;
+  color: #55707f;
+  font-size: 13px;
+  padding: 8px 0 28px 0;
+}
+
+/* Larger screens: небольшая адаптация */
+@media (min-width: 900px) {
+  .app { padding: 28px; }
+  .title { font-size: 24px; }
+  .searchInput { font-size: 16px; padding: 12px 14px; }
+  .centerValue { font-size: 32px; }
+}
